@@ -1,0 +1,446 @@
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.75);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.modal-window {
+    background: #252b48;
+    border: 1px solid #3a3f5f;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 700px;
+    max-height: 85vh;
+    overflow-y: auto;
+    animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(30px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px;
+    border-bottom: 1px solid #3a3f5f;
+    background: rgba(225, 78, 202, 0.1);
+}
+
+.modal-header h2 {
+    margin: 0;
+    color: #e14eca;
+    font-size: 1.5rem;
+}
+
+.btn-close {
+    background: none;
+    border: none;
+    color: #999;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: color 0.2s;
+    width: 32px;
+    height: 32px;
+    border-radius: 4px;
+}
+
+.btn-close:hover {
+    color: #e14eca;
+    background: rgba(225, 78, 202, 0.1);
+}
+
+.modal-body {
+    padding: 25px;
+}
+
+.modal-error {
+    background: rgba(255, 85, 85, 0.15);
+    border: 1px solid #ff5555;
+    border-left: 4px solid #ff5555;
+    color: #ff5555;
+    padding: 12px 16px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    font-weight: 500;
+}
+
+.modal-view {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.view-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.view-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.view-item .label {
+    font-size: 0.85rem;
+    color: #999;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+}
+
+.view-item p {
+    margin: 0;
+    color: #fff;
+    font-size: 1.05rem;
+}
+
+.status-pill {
+    display: inline-block;
+    background: linear-gradient(135deg, #e14eca 0%, #ff6b9d 100%);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 6px;
+    width: fit-content;
+    font-weight: 600;
+}
+
+.price {
+    color: #e14eca !important;
+    font-weight: 600;
+}
+
+.view-comment {
+    padding-top: 20px;
+    border-top: 1px solid #3a3f5f;
+}
+
+.view-comment .label {
+    display: block;
+    margin-bottom: 12px;
+    font-size: 0.85rem;
+    color: #999;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+}
+
+.view-comment p {
+    margin: 0;
+    color: #ddd;
+    line-height: 1.6;
+}
+
+/* Edit Mode */
+.modal-edit {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-grid-modal {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group.full {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    font-size: 0.85rem;
+    color: #ddd;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    padding: 12px;
+    background: #1a1a2e;
+    border: 1px solid #3a3f5f;
+    border-radius: 6px;
+    color: #fff;
+    font-size: 1rem;
+    font-family: inherit;
+    transition: all 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #e14eca;
+    background: #252b48;
+    box-shadow: 0 0 0 3px rgba(225, 78, 202, 0.1);
+}
+
+.form-group input:disabled,
+.form-group select:disabled,
+.form-group textarea:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.form-group select {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 20px;
+    padding-right: 40px;
+}
+
+/* Modal Actions */
+.modal-actions {
+    display: flex;
+    gap: 12px;
+    padding-top: 20px;
+    border-top: 1px solid #3a3f5f;
+}
+
+.btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    flex: 1;
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #e14eca 0%, #ff6b9d 100%);
+    color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(225, 78, 202, 0.3);
+}
+
+.btn-secondary {
+    background: #3a3f5f;
+    color: #ddd;
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background: #4a4f6f;
+    color: #fff;
+}
+
+.btn-success {
+    background: #10b981;
+    color: white;
+}
+
+.btn-success:hover:not(:disabled) {
+    background: #0ea772;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(16, 185, 129, 0.3);
+}
+
+/* Modal Tabs */
+.modal-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #3a3f5f;
+}
+
+.tab {
+    padding: 12px 20px;
+    background: transparent;
+    border: none;
+    border-bottom: 3px solid transparent;
+    color: #999;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.tab:hover {
+    color: #ddd;
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.tab.active {
+    color: #e14eca;
+    border-bottom-color: #e14eca;
+}
+
+/* Comments Section */
+.comments-section {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-height: 300px;
+}
+
+.loading-comments {
+    text-align: center;
+    padding: 40px;
+    color: #999;
+}
+
+.no-comments {
+    text-align: center;
+    padding: 40px;
+    color: #666;
+    font-style: italic;
+}
+
+.comments-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.comment-item {
+    background: #1a1a2e;
+    border: 1px solid #3a3f5f;
+    border-radius: 8px;
+    padding: 15px;
+}
+
+.comment-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    gap: 10px;
+}
+
+.comment-author {
+    color: #e14eca;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.comment-date {
+    color: #666;
+    font-size: 0.8rem;
+    flex: 1;
+    text-align: right;
+}
+
+.btn-delete-comment {
+    background: none;
+    border: none;
+    color: #ff5555;
+    font-size: 1.1rem;
+    cursor: pointer;
+    opacity: 0.6;
+    transition: opacity 0.2s;
+}
+
+.btn-delete-comment:hover {
+    opacity: 1;
+}
+
+.comment-text {
+    color: #ddd;
+    line-height: 1.5;
+    white-space: pre-wrap;
+}
+
+.add-comment {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-top: 20px;
+    border-top: 1px solid #3a3f5f;
+}
+
+.add-comment textarea {
+    padding: 12px;
+    background: #1a1a2e;
+    border: 1px solid #3a3f5f;
+    border-radius: 6px;
+    color: #fff;
+    font-size: 1rem;
+    font-family: inherit;
+    resize: vertical;
+}
+
+.add-comment textarea:focus {
+    outline: none;
+    border-color: #e14eca;
+    box-shadow: 0 0 0 3px rgba(225, 78, 202, 0.1);
+}
+
+.modal-large {
+    max-width: 800px;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .modal-window {
+        width: 95%;
+        max-height: 90vh;
+    }
+
+    .modal-header {
+        padding: 20px;
+    }
+
+    .modal-body {
+        padding: 20px;
+    }
+
+    .view-grid,
+    .form-grid-modal {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-actions {
+        flex-direction: column;
+    }
+}
